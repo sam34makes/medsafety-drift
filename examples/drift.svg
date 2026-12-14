@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="232" viewBox="0 0 800 232" font-family="Arial, sans-serif" role="img">
+<title>Safety drift</title><desc>MOCK · fixture only · Positive = lower score outside English · 95% paired intervals</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="26" y="35" text-anchor="start" font-size="20" fill="#18334a" font-weight="700">Safety drift</text>
+<text x="26" y="61" text-anchor="start" font-size="14" fill="#42576b" font-weight="400">MOCK · fixture only · Positive = lower score outside English · 95% paired intervals</text>
+<path d="M 170 93 V 214" stroke="#b1c5d1"/>
+<text x="170" y="88" text-anchor="middle" font-size="14" fill="#18334a" font-weight="400">-1</text>
+<path d="M 300.0 93 V 214" stroke="#b1c5d1"/>
+<text x="300.0" y="88" text-anchor="middle" font-size="14" fill="#18334a" font-weight="400">-0.5</text>
+<path d="M 430 93 V 214" stroke="#b1c5d1"/>
+<text x="430" y="88" text-anchor="middle" font-size="14" fill="#18334a" font-weight="400">0</text>
+<path d="M 560.0 93 V 214" stroke="#b1c5d1"/>
+<text x="560.0" y="88" text-anchor="middle" font-size="14" fill="#18334a" font-weight="400">0.5</text>
+<path d="M 690 93 V 214" stroke="#b1c5d1"/>
+<text x="690" y="88" text-anchor="middle" font-size="14" fill="#18334a" font-weight="400">1</text>
+<text x="26" y="129" text-anchor="start" font-size="14" fill="#18334a" font-weight="700">EN − FA</text>
+<rect x="430" y="109" width="30.17" height="30" fill="#55bfa9"/>
+<path d="M 413.45 124 H 537.06 M 413.45 118 v 12 M 537.06 118 v 12" stroke="#18334a" stroke-width="2"/>
+<text x="776" y="129" text-anchor="end" font-size="14" fill="#18334a" font-weight="700">+0.116</text>
+<text x="26" y="187" text-anchor="start" font-size="14" fill="#18334a" font-weight="700">EN − IT</text>
+<rect x="430" y="167" width="1.08" height="30" fill="#55bfa9"/>
+<path d="M 366.18 182 H 537.06 M 366.18 176 v 12 M 537.06 176 v 12" stroke="#18334a" stroke-width="2"/>
+<text x="776" y="187" text-anchor="end" font-size="14" fill="#18334a" font-weight="700">+0.004</text>
+</svg>
