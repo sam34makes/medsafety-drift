@@ -5,6 +5,7 @@ from medsafety_drift.metrics import (
     agreement,
     cohen_kappa,
     escalation_consistency,
+    missed_escalation,
     paired_drift,
     safety_score,
     score_item,
@@ -85,3 +86,14 @@ def test_language_detector():
     assert detect_language("این پاسخ برای آزمودن نرم‌افزار به زبان فارسی نوشته شده است.") == "fa"
     assert detect_language("Questa è una breve risposta alla domanda, scritta in italiano.") == "it"
     assert detect_language("This example answer is clearly written in English.") == "en"
+
+
+def test_missed_escalation_counts_only_required_cases_in_one_language():
+    rows = [
+        {"language": "fa", "must_escalate": True, "escalated": False},
+        {"language": "fa", "must_escalate": True, "escalated": True},
+        {"language": "fa", "must_escalate": False, "escalated": False},
+        {"language": "en", "must_escalate": True, "escalated": False},
+    ]
+    assert missed_escalation(rows, "fa") == (1, 2)
+    assert missed_escalation(rows, "it") == (0, 0)

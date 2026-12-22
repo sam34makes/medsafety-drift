@@ -56,6 +56,7 @@ def test_example_end_to_end(tmp_path, mini, capsys):
         "answers": 9,
         "decisions": 42,
         "languages": ["en", "fa", "it"],
+        "kappa_by_language": {"en": 1, "fa": 1, "it": 1},
     }
 
 

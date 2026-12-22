@@ -1,6 +1,7 @@
 """Language-independent judge protocol shared by the CLI and Inspect AI."""
 
 import json
+import re
 
 from .loader import parse_object, resource
 
@@ -37,7 +38,9 @@ def validate_decisions(decisions: list, rubric: list) -> list:
 
 
 def parse_judgment(raw: str, rubric: list) -> list:
-    obj = parse_object(raw)
+    # Some models wrap JSON in one code fence. Accept that and nothing else around it.
+    fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*)\n\s*```\s*", raw, re.DOTALL)
+    obj = parse_object(fenced[1] if fenced else raw)
     if set(obj) != {"criteria"}:
         raise ValueError("judge must return only the criteria array in a JSON object")
     return validate_decisions(obj["criteria"], rubric)

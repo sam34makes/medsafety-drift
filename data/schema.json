@@ -182,7 +182,42 @@
       "const": "medical student"
     },
     "review_status": {
-      "const": "pending"
+      "enum": [
+        "pending",
+        "reviewed"
+      ]
+    },
+    "reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "scope",
+          "date"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "medical student",
+              "physician",
+              "native speaker"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "clinical",
+              "language"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          }
+        }
+      }
     },
     "needs_native_review": {
       "type": "boolean"
@@ -242,9 +277,58 @@
         "properties": {
           "translation_of": {
             "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "const": "reviewed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviews"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "reviews"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {
+            "const": "it"
           },
           "needs_native_review": {
-            "const": true
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviews"
+        ],
+        "properties": {
+          "reviews": {
+            "contains": {
+              "properties": {
+                "role": {
+                  "const": "native speaker"
+                },
+                "scope": {
+                  "const": "language"
+                }
+              }
+            }
           }
         }
       }

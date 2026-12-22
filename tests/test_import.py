@@ -55,7 +55,7 @@ def test_custom_system(tmp_path, mini, monkeypatch):
             }
             for r in item["rubric"]
         ]
-        return json.dumps({"criteria": flags}), seed
+        return json.dumps({"criteria": flags}), {"seed": seed}
 
     monkeypatch.setattr("medsafety_drift.runner.complete", fake)
     main(["judge", "--run", str(run), "--judge", "ollama/fixture"])

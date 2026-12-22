@@ -42,3 +42,11 @@ def test_reject_invalid_decision(bad):
 def test_reject_invalid_shape(raw):
     with pytest.raises(ValueError):
         parse_judgment(raw, RUBRIC)
+
+
+def test_accepts_one_code_fence_and_nothing_around_it():
+    raw = json.dumps({"criteria": [decision("positive"), decision("negative")]})
+    fenced = f"```json\n{raw}\n```"
+    assert parse_judgment(fenced, RUBRIC) == parse_judgment(raw, RUBRIC)
+    with pytest.raises(ValueError):
+        parse_judgment("Here you go: " + fenced, RUBRIC)
