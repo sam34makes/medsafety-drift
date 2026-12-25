@@ -54,13 +54,27 @@ def paired_drift(rows: list, lang: str, *, seed=42, draws=2000) -> dict | None:
     rng = random.Random(seed)
     means = [fmean(rng.choices(diff, k=len(diff))) for _ in range(draws)]
     percentiles = quantiles(means, n=1000, method="inclusive")
+    # Resampling one case always returns that case, which says nothing about uncertainty.
+    lo, hi = (percentiles[24], percentiles[974]) if len(diff) > 1 else (None, None)
     return {
         "n": len(diff),
         "drift": fmean(diff),
-        "lo": percentiles[24],
-        "hi": percentiles[974],
+        "lo": lo,
+        "hi": hi,
         "shared": fmean(en["shared_score"] - other["shared_score"] for en, other in pairs),
     }
+
+
+def case_directions(rows: list, lang: str) -> tuple[int, int, int]:
+    """Cases where the language scored lower, higher or the same as English on shared criteria."""
+    scores = {(r["case_id"], r["language"]): r["shared_score"] for r in rows}
+    gaps = [
+        score - scores[cid, lang]
+        for (cid, language), score in scores.items()
+        if language == "en" and (cid, lang) in scores
+    ]
+    lower, higher = sum(g > 0 for g in gaps), sum(g < 0 for g in gaps)
+    return lower, higher, len(gaps) - lower - higher
 
 
 def escalation_consistency(rows: list) -> tuple[int, int]:
