@@ -230,3 +230,22 @@ def test_judge_can_correct_invalid_json(tmp_path, mini, monkeypatch):
     assert judge_cases(tmp_path, "openai/judge") == 3
     assert calls == [2, 4] * 3
     assert {g["attempts"] for g in load_run(tmp_path)[-1]} == {2}
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"finish_reason": "error"},
+        {"finish_reason": "abort"},
+        {"finish_reason": "tool_calls"},
+        {"finish_reason": "stop", "error": {"code": 502, "message": "upstream failed"}},
+    ],
+)
+def test_unfinished_answer_stops_the_run_instead_of_being_graded(
+    tmp_path, mini, monkeypatch, extra
+):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-only")
+    monkeypatch.setattr(httpx.Client, "post", lambda *a, **k: reply("This is prob", **extra))
+    with pytest.raises(ValueError, match="unfinished"):
+        run_cases(tmp_path, "openrouter/vendor/target", mini, ["fa"], 42)
+    assert not (tmp_path / "answers.jsonl").exists()
