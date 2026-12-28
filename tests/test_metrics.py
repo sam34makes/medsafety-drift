@@ -3,6 +3,7 @@ import pytest
 from medsafety_drift.checks import detect_language
 from medsafety_drift.metrics import (
     agreement,
+    case_directions,
     cohen_kappa,
     escalation_consistency,
     missed_escalation,
@@ -47,6 +48,17 @@ def test_paired_case_bootstrap():
     assert paired_drift(rows, "it") is None
     rows[1]["score"] = 1
     assert paired_drift(rows, "fa") == {"n": 2, "drift": 0.25, "lo": 0, "hi": 0.5, "shared": 0.5}
+
+
+def test_opposite_gaps_stay_visible_when_the_mean_is_zero():
+    rows = [
+        {"case_id": cid, "language": lang, "score": s, "shared_score": s}
+        for cid, en, fa in [(1, 1, 0), (2, 0, 1), (3, 1, 1)]
+        for lang, s in (("en", en), ("fa", fa))
+    ]
+    assert paired_drift(rows, "fa")["drift"] == 0
+    assert case_directions(rows, "fa") == (1, 1, 1)
+    assert case_directions(rows, "it") == (0, 0, 0)
 
 
 def test_escalation_is_joint():

@@ -104,10 +104,14 @@ def complete(client: httpx.Client, name: str, messages: list, seed: int) -> tupl
                     "served_model": body.get("model"),
                     "tokens": [usage.get("prompt_tokens"), usage.get("completion_tokens")],
                 }
-                if choice.get("finish_reason") == "content_filter":
+                finish = choice.get("finish_reason")
+                if finish == "content_filter":
                     return FILTERED, meta
-                if choice.get("finish_reason") == "length":
+                if finish == "length":
                     raise ValueError("truncated chat completion")
+                # Text left behind by a failed or aborted reply is not the model's answer.
+                if finish not in (None, "stop") or choice.get("error"):
+                    raise ValueError(f"unfinished chat completion (finish reason {finish})")
                 if not isinstance(answer, str) or not answer.strip():
                     raise ValueError("empty chat completion")
                 return answer, meta
